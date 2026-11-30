@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Business\ExternalService;
+namespace App\ExternalService;
 
+use App\ExternalService\Events\DataGet;
 use Illuminate\Support\Facades\Http;
 
 class ApiService
@@ -15,6 +16,7 @@ class ApiService
         $response = Http::WithoutVerifying()->get($this->url); //por si no tiene certificado ssl 
 
         if ($response->successful()) {
+            event(new DataGet($response->json()));
             return $response->json();
         }
 
