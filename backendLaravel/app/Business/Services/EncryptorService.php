@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+
 namespace App\Business\Services;
 use Illuminate\Support\Facades\Crypt;
 

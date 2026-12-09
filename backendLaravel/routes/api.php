@@ -43,8 +43,8 @@ Route::get('/query/method/groupBy', [QueriesController::class, 'groupBy']);
 //CRUDS
 
 
-Route::apiResource('/product',ProductController::class)
-->middleware([LogRequest::class, "jwt.auth"]);
+Route::apiResource('/product',ProductController::class);
+// ->middleware([LogRequest::class, "jwt.auth"]);
 
 
 //users
