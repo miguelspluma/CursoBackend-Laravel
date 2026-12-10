@@ -50,8 +50,8 @@ class ProductController extends Controller
         $product->update($validatedData);
 
         return response()->json([
-            "Message" => "Producto actualizado correctamente",
-            "Product" => $product
+            "message" => "Producto actualizado correctamente",
+            "product" => $product
         ], 201);
     }
 
@@ -60,6 +60,6 @@ class ProductController extends Controller
     {
 
         $product->delete();
-        return response()->json(["message"=>"Eliminado correctamente"], 201);
+        return response()->json(["message"=>"Eliminado correctamente"], 200);
     }
 }
